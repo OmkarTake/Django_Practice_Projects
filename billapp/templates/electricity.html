@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Electricity Bill Generator</h1>
+<p>Progressive tariff: first 100 units ₹3, next 100 ₹5, next 200 ₹7, above 400 ₹10 per unit.</p>
+<form method="post">{% csrf_token %}
+<label>Customer name<input name="customer_name" required></label>
+<label>Address<input name="address" required></label>
+<label>Consumed units<input type="number" min="0" name="units" required></label>
+<button>Calculate and save bill</button></form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if bill != None %}<section class="result"><h2>Bill summary</h2>
+<p>{{ customer_name }} · {{ address }}</p><p>Consumed: {{ units }} units</p>
+<table><tr><th>Slab</th><th>Units</th><th>Rate</th><th>Charge</th></tr>
+{% for row in breakdown %}<tr><td>Energy</td><td>{{ row.units }}</td><td>₹{{ row.rate }}</td><td>₹{{ row.cost }}</td></tr>{% endfor %}
+<tr><td colspan="3">Energy charge</td><td>₹{{ energy_charge }}</td></tr><tr><td colspan="3">Fixed charge</td><td>₹{{ fixed_charge }}</td></tr><tr><td colspan="3">Discount</td><td>₹{{ discount }}</td></tr></table>
+<h2>Final bill: ₹{{ bill }}</h2></section>{% endif %}
+{% endblock %}
