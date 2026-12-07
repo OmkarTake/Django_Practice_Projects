@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ schema.title }}{% endblock %}
+{% block content %}
+<section class="panel"><h1>{{ schema.title }}</h1><p class="muted">{{ schema.description }} · Django FBV + Model + ORM + SQLite</p>
+<form method="post">{% csrf_token %}
+{% for key,label,kind in schema.fields %}
+<label>{{ label }}
+{% if kind == "text" %}<input type="text" name="{{ key }}" required>
+{% elif kind == "number" %}<input type="number" step="any" min="0" name="{{ key }}" required>
+{% elif kind == "date" %}<input type="date" name="{{ key }}" required>
+{% elif kind == "datetime-local" %}<input type="datetime-local" name="{{ key }}" required>
+{% elif "choice:" in kind %}<select name="{{ key }}" required>{% for choice in kind|cut:"choice:"|cut:"," %}<option value="{{ choice }}">{{ choice }}</option>{% endfor %}</select>
+{% endif %}</label>{% endfor %}
+<button type="submit">Submit and save record</button></form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if result %}<section class="result"><h2>Result</h2>
+{% for k,v in result.items %}<p><strong>{{ k|title|cut:"_" }}:</strong> {{ v }}</p>{% endfor %}
+</section>{% endif %}
+<p><a href="history/">View saved history</a></p></section>
+{% if records %}<section class="panel"><h2>Recent records</h2><table><tr><th>ID</th><th>Saved</th><th>Amount / Total</th></tr>{% for r in records %}<tr><td>{{ r.id }}</td><td>{{ r.created_at }}</td><td>₹{{ r.total_amount }}</td></tr>{% endfor %}</table></section>{% endif %}
+{% endblock %}
