@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Patient Records</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6fc;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #24476b;
+        }
+
+        .container {
+            width: 95%;
+            margin: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2471a3;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #eef4f8;
+        }
+
+        tr:hover {
+            background-color: #dceef8;
+        }
+
+        .no-records {
+            text-align: center;
+            color: red;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 18px;
+            background-color: #2471a3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: #154360;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Hospital Patient Records</h1>
+
+    {% if patients %}
+
+    <table>
+
+        <tr>
+            <th>Patient ID</th>
+            <th>Patient Name</th>
+            <th>Consultation</th>
+            <th>Medicine</th>
+            <th>Laboratory</th>
+            <th>Stay Days</th>
+            <th>Room Charges</th>
+            <th>Discount</th>
+            <th>Total Bill</th>
+        </tr>
+
+        {% for patient in patients %}
+
+        <tr>
+
+            <td>{{ patient.patient_id }}</td>
+
+            <td>{{ patient.patient_name }}</td>
+
+            <td>₹{{ patient.consultation_charges }}</td>
+
+            <td>₹{{ patient.medicine_charges }}</td>
+
+            <td>₹{{ patient.laboratory_charges }}</td>
+
+            <td>{{ patient.stay_days }}</td>
+
+            <td>₹{{ patient.room_charges }}</td>
+
+            <td>₹{{ patient.discount }}</td>
+
+            <td>₹{{ patient.total_bill }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <h3 class="no-records">
+            No patient records found!
+        </h3>
+
+    {% endif %}
+
+    <a href="{% url 'hospital' %}" class="btn">
+        Generate New Bill
+    </a>
+
+</div>
+
+</body>
+</html>

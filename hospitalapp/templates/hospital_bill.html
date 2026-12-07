@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Billing System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6fc;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #24476b;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #2471a3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #154360;
+        }
+
+        .result {
+            background: #eafaf1;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+
+        .result p {
+            border-bottom: 1px solid #c9e8d5;
+            padding-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Hospital Billing System</h1>
+
+    <h2>Patient Details</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Patient ID:</label>
+        <input type="text" name="patient_id" required>
+
+        <label>Patient Name:</label>
+        <input type="text" name="patient_name" required>
+
+        <label>Consultation Charges (₹):</label>
+        <input type="number" name="consultation"
+               min="0" step="0.01" required>
+
+        <label>Medicine Charges (₹):</label>
+        <input type="number" name="medicine"
+               min="0" step="0.01" required>
+
+        <label>Laboratory Charges (₹):</label>
+        <input type="number" name="laboratory"
+               min="0" step="0.01" required>
+
+        <label>Hospital Stay Days:</label>
+        <input type="number" name="stay_days"
+               min="0" required>
+
+        <button type="submit">Generate Hospital Bill</button>
+
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if success %}
+
+    <div class="result">
+
+        <h2>Patient Bill Receipt</h2>
+
+        <p><strong>Patient ID:</strong> {{ patient_id }}</p>
+
+        <p><strong>Patient Name:</strong> {{ patient_name }}</p>
+
+        <p><strong>Consultation:</strong> ₹{{ consultation }}</p>
+
+        <p><strong>Medicine:</strong> ₹{{ medicine }}</p>
+
+        <p><strong>Laboratory:</strong> ₹{{ laboratory }}</p>
+
+        <p><strong>Stay Days:</strong> {{ stay_days }}</p>
+
+        <p><strong>Room Charges:</strong> ₹{{ room_charges }}</p>
+
+        <p><strong>Subtotal:</strong> ₹{{ subtotal }}</p>
+
+        <p><strong>Discount:</strong> ₹{{ discount }}</p>
+
+        <h2>Final Bill: ₹{{ total_bill }}</h2>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
